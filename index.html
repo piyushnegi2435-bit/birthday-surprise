@@ -82,7 +82,7 @@
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  img {
+  img, video {
     max-width: 100%;
     height: auto;
     border-radius: 10px;
@@ -94,6 +94,22 @@
     margin: 0;
     line-height: 1.5;
     font-weight: bold;
+  }
+  .play-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    background: #ff5e7e;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 94, 126, 0.4);
+    transition: transform 0.2s;
+  }
+  .play-btn:active {
+    transform: scale(0.95);
   }
   .hidden {
     display: none !important;
@@ -117,6 +133,13 @@
   <div class="content-card hidden" id="surprise">
     <p>HAPPY BIRTHDAY TO SOMEONE WHO BRINGS SO MUCH JOY TO MY LIFE. I HOPE YOUR LIFE WILL BE AS WONDERFUL AS YOU ARE. MY JAANUU MY SWEETHEART MY BABYY MY DARLING MY KITTY MY HOTTIE AND YOU KNOWV I CARE FOR YOU NAAAA MWAAAAAHHHHHHHHHH!</p>
     <img src="her.jpeg" alt="Birthday Photo">
+    
+    <br>
+    <button class="play-btn" id="playBtn" onclick="playVideo()">▶ Play Surprise Video</button>
+    
+    <video id="surpriseVideo" class="hidden" controls playsinline>
+      <source src="video.mp4" type="video/mp4">
+    </video>
   </div>
 </div>
 
@@ -138,11 +161,8 @@
       countDisplay.classList.add('hidden');
       cake.classList.remove('hidden');
       
-      // 1.5 second baad candle dheere se bujhegi
       setTimeout(() => {
         flame.classList.add('blown');
-        
-        // Uske 0.8 second baad message aur photo dikhega
         setTimeout(() => {
           flame.style.display = 'none';
           surprise.classList.remove('hidden');
@@ -150,6 +170,14 @@
       }, 1500);
     }
   }, 1000);
+
+  function playVideo() {
+    const btn = document.getElementById('playBtn');
+    const vid = document.getElementById('surpriseVideo');
+    btn.classList.add('hidden');
+    vid.classList.remove('hidden');
+    vid.play();
+  }
 </script>
 
 </body>
