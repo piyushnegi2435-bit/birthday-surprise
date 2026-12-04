@@ -28,6 +28,9 @@
   .cake-container {
     position: relative;
     margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .layer {
     width: 200px;
@@ -37,32 +40,37 @@
     position: relative;
     margin: 0 auto;
   }
-  .layer-2 { width: 150px; top: -10px; background: #ffb3ba; }
-  .layer-3 { width: 100px; top: -20px; background: #ffdfba; }
+  .layer-2 { width: 150px; height: 50px; background: #ffb3ba; margin-top: -10px; z-index: 2; }
+  .layer-3 { width: 100px; height: 50px; background: #ffdfba; margin-top: -10px; z-index: 3; }
   .candle {
     width: 15px;
     height: 40px;
     background: #fff;
     border-radius: 5px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 100%;
+    position: relative;
+    z-index: 4;
+    margin-bottom: -5px;
   }
   .flame {
     width: 15px;
-    height: 20px;
+    height: 25px;
     background: #ffdf17;
     border-radius: 50% 50% 20% 20%;
     position: absolute;
     top: -25px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
     animation: flicker 0.5s infinite alternate;
+    transition: all 1s ease-out;
+    opacity: 1;
+    transform: scale(1);
+  }
+  .blown {
+    opacity: 0 !important;
+    transform: scale(0.1) translateY(10px) !important;
   }
   @keyframes flicker {
-    0% { transform: translateX(-50%) scaleX(0.8); }
-    100% { transform: translateX(-50%) scaleX(1.2); }
+    0% { transform: scaleX(0.8); }
+    100% { transform: scaleX(1.2); }
   }
   .hidden { display: none; }
   .content-area {
@@ -70,6 +78,7 @@
     padding: 20px;
     border-radius: 15px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin-top: 20px;
   }
   img {
     max-width: 100%;
@@ -91,16 +100,17 @@
   <div id="countdown">3</div>
 
   <div class="cake-container hidden" id="cake">
-    <div class="layer layer-3"></div>
-    <div class="layer layer-2"></div>
-    <div class="layer">
-      <div class="candle"><div class="flame"></div></div>
+    <div class="layer-3"></div>
+    <div class="layer-2"></div>
+    <div class="layer"></div>
+    <div class="candle">
+      <div class="flame" id="flame"></div>
     </div>
   </div>
 
   <div class="content-area hidden" id="surprise">
-    <p>HAPPY BIRTHDAY TO SOMEONE WHO BRINGS SO MUCH JOY TO MY LIFE. I HOPE YOUR LIFE WILL BE AS WONDERFUL AS YOU ARE. MY JAANUU MY SWEETHEART MY BABYY MY DARLING MY KITTY MY HOTTIE AND YOU KNOWV I CARE FOR YOU NAAAA MWAAAAAHHHHHHHHHH!</p>
-    <img src="her.jpeg" alt="Birthday Photo">
+    <p>HAPPY BIRTHDAY TO SOMETHING SPECIAL! MAY YOUR LIFE BE FILLED WITH JOY AND WONDER.</p>
+    <img src="your-image.jpg" alt="Birthday Photo">
   </div>
 </div>
 
@@ -109,6 +119,7 @@
   const countDisplay = document.getElementById('countdown');
   const cake = document.getElementById('cake');
   const surprise = document.getElementById('surprise');
+  const flame = document.getElementById('flame');
 
   const timer = setInterval(() => {
     count--;
@@ -121,9 +132,12 @@
       countDisplay.classList.add('hidden');
       cake.classList.remove('hidden');
       setTimeout(() => {
-        document.querySelector('.flame').style.display = 'none';
-        surprise.classList.remove('hidden');
-      }, 2000);
+        flame.classList.add('blown');
+        setTimeout(() => {
+          flame.style.display = 'none';
+          surprise.classList.remove('hidden');
+        }, 1000);
+      }, 1500);
     }
   }, 1000);
 </script>
