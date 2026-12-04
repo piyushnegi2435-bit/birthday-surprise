@@ -87,10 +87,31 @@
   </div>
 
   <div class="content-card">
-    <p>HAPPY BIRTHDAY TO SOMEONE WHO BRINGS SO MUCH JOY TO MY LIFE. I HOPE YOUR LIFE WILL BE AS WONDERFUL AS YOU ARE. MY JAANUU MY SWEETHEART MY BABYY MY DARLING MY KITTY MY HOTTIE AND YOU KNOWV I CARE FOR YOU NAAAA MWAAAAAHHHHHHHHHH!.</p>
+    <p>HAPPY BIRTHDAY TO SOMEONE WHO BRINGS SO MUCH JOY TO MY LIFE. I HOPE YOUR LIFE WILL BE AS WONDERFUL AS YOU ARE. MY JAANUU MY SWEETHEART MY BABYY MY DARLING MY KITTY MY HOTTIE AND YOU KNOWV I CARE FOR YOU NAAAA MWAAAAAHHHHHHHHHH.</p>
     <img src="her.jpeg" alt="Birthday Photo">
-  </div>
-</div>
+  <script>
+  let count = 3;
+  const countDisplay = document.getElementById('countdown');
+  const cake = document.getElementById('cake');
+  const surprise = document.getElementById('surprise');
+
+  const timer = setInterval(() => {
+    count--;
+    if (count > 0) {
+      countDisplay.innerText = count;
+    } else if (count === 0) {
+      countDisplay.innerText = "BLOW!";
+    } else {
+      clearInterval(timer);
+      countDisplay.classList.add('hidden');
+      cake.classList.remove('hidden');
+      setTimeout(() => {
+        document.querySelector('.flame').style.display = 'none';
+        surprise.classList.remove('hidden');
+      }, 2000);
+    }
+  }, 1000);
+</script>
 
 </body>
 </html>
